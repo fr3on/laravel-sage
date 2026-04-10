@@ -1,0 +1,43 @@
+{
+    "name": "fr3on/laravel-sage",
+    "description": "A drop-in semantic cache for the Laravel AI SDK.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Fr3on",
+            "email": "hello@fr3on.dev"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^11.0",
+        "illuminate/database": "^11.0",
+        "laravel/ai": "*"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.15",
+        "orchestra/testbench": "^9.0",
+        "pestphp/pest": "^3.0",
+        "pestphp/pest-plugin-laravel": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Fr3on\\Sage\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Fr3on\\Sage\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Fr3on\\Sage\\SageServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
