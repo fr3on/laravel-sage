@@ -1,7 +1,7 @@
 # Laravel Sage
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/fr3on/laravel-sage.svg?style=flat-square)](https://packagist.org/packages/fr3on/laravel-sage)
-[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/fr3on/laravel-sage/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/fr3on/laravel-sage/actions/workflows/tests.yml)
+[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/fr3on/laravel-sage/ci.yml?branch=main&label=tests&style=flat-square)](https://github.com/fr3on/laravel-sage/actions/workflows/ci.yml)
 [![Total Downloads](https://img.shields.io/packagist/dt/fr3on/laravel-sage.svg?style=flat-square)](https://packagist.org/packages/fr3on/laravel-sage)
 [![PHP Version Support](https://img.shields.io/badge/php-^8.3-8892bf.svg?style=flat-square)](https://www.php.net/)
 [![Laravel Version Support](https://img.shields.io/badge/laravel-^11-ff2d20.svg?style=flat-square)](https://laravel.com/)
