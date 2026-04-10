@@ -3,10 +3,17 @@
     "description": "A drop-in semantic cache for the Laravel AI SDK.",
     "type": "library",
     "license": "MIT",
+    "keywords": [
+        "laravel",
+        "ai",
+        "cache",
+        "semantic",
+        "vector"
+    ],
     "authors": [
         {
-            "name": "Fr3on",
-            "email": "hello@fr3on.dev"
+            "name": "Ahmed Mardi",
+            "role": "Developer"
         }
     ],
     "require": {
