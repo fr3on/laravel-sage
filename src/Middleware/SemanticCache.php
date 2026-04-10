@@ -11,8 +11,9 @@ use Illuminate\Support\Facades\App;
 class SemanticCache
 {
     protected float $threshold;
+
     protected int $ttl;
-    
+
     public function __construct(?float $threshold = null, ?int $ttl = null)
     {
         $this->threshold = $threshold ?? config('sage.threshold', 0.92);
@@ -21,16 +22,16 @@ class SemanticCache
 
     /**
      * Handle an incoming Agent Request.
-     * 
-     * @param mixed $request  The incoming LLM prompt or agent request
-     * @param Closure $next   The next middleware or agent execution
-     * @return mixed          The generated LLM response
+     *
+     * @param  mixed  $request  The incoming LLM prompt or agent request
+     * @param  Closure  $next  The next middleware or agent execution
+     * @return mixed The generated LLM response
      */
     public function handle(mixed $request, Closure $next): mixed
     {
         // For demonstration, deriving prompt from request object.
         $prompt = method_exists($request, 'prompt') ? $request->prompt() : (string) $request;
-        
+
         $driver = App::make(CacheDriver::class);
         $embedder = App::make(AiSdkEmbedder::class);
 
@@ -56,6 +57,7 @@ class SemanticCache
 
         if ($cachedResponse !== null) {
             SageStats::recordHit();
+
             return $cachedResponse;
         }
 

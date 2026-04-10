@@ -22,17 +22,17 @@ class RedisDriver implements CacheDriver
         // Semantic embedding lookup using RediSearch FT.SEARCH
         // This assumes an index 'sage_idx' exists with a VECTOR field 'embedding'
         $blob = pack('f*', ...$embedding);
-        
+
         try {
             // Using KNN search for simplicity in the driver
             // Query: *=>[KNN 1 @embedding $blob AS score]
             // We then verify if 1 - score >= threshold (depending on distance metric used, usually COSINE)
             $results = Redis::executeRaw([
-                'FT.SEARCH', 'sage_idx', 
-                '*=>[KNN 1 @embedding $blob AS score]', 
-                'PARAMS', '2', 'blob', $blob, 
+                'FT.SEARCH', 'sage_idx',
+                '*=>[KNN 1 @embedding $blob AS score]',
+                'PARAMS', '2', 'blob', $blob,
                 'DIALECT', '2',
-                'RETURN', '2', 'response_payload', 'score'
+                'RETURN', '2', 'response_payload', 'score',
             ]);
 
             if (isset($results[1]) && is_array($results[2])) {
@@ -40,8 +40,12 @@ class RedisDriver implements CacheDriver
                 $score = 1;
 
                 foreach ($results[2] as $i => $val) {
-                    if ($val === 'response_payload') $payload = $results[2][$i+1];
-                    if ($val === 'score') $score = (float) $results[2][$i+1];
+                    if ($val === 'response_payload') {
+                        $payload = $results[2][$i + 1];
+                    }
+                    if ($val === 'score') {
+                        $score = (float) $results[2][$i + 1];
+                    }
                 }
 
                 // Similarity = 1 - CosineDistance

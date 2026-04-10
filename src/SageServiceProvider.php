@@ -2,7 +2,17 @@
 
 namespace Fr3on\Sage;
 
+use Fr3on\Sage\Commands\ClearCommand;
+use Fr3on\Sage\Commands\ExportCommand;
+use Fr3on\Sage\Commands\StatsCommand;
+use Fr3on\Sage\Commands\WarmCommand;
+use Fr3on\Sage\Drivers\CacheDriver;
+use Fr3on\Sage\Drivers\DatabaseDriver;
+use Fr3on\Sage\Drivers\RedisDriver;
+use Fr3on\Sage\Pulse\SagePulseCard;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Pulse\Pulse;
+use Livewire\Livewire;
 
 class SageServiceProvider extends ServiceProvider
 {
@@ -11,20 +21,21 @@ class SageServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__ . '/../config/sage.php', 'sage');
+        $this->mergeConfigFrom(__DIR__.'/../config/sage.php', 'sage');
 
-        $this->app->singleton(\Fr3on\Sage\Drivers\CacheDriver::class, function ($app) {
+        $this->app->singleton(CacheDriver::class, function ($app) {
             if (config('sage.driver') === 'redis') {
-                return new \Fr3on\Sage\Drivers\RedisDriver();
+                return new RedisDriver;
             }
-            return new \Fr3on\Sage\Drivers\DatabaseDriver();
+
+            return new DatabaseDriver;
         });
 
         $this->commands([
-            \Fr3on\Sage\Commands\StatsCommand::class,
-            \Fr3on\Sage\Commands\ExportCommand::class,
-            \Fr3on\Sage\Commands\ClearCommand::class,
-            \Fr3on\Sage\Commands\WarmCommand::class,
+            StatsCommand::class,
+            ExportCommand::class,
+            ClearCommand::class,
+            WarmCommand::class,
         ]);
     }
 
@@ -33,11 +44,11 @@ class SageServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        $this->loadViewsFrom(__DIR__ . '/../resources/views', 'sage');
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'sage');
 
         if ($this->app->runningInConsole()) {
             $this->publishes([
-                __DIR__ . '/../config/sage.php' => config_path('sage.php'),
+                __DIR__.'/../config/sage.php' => config_path('sage.php'),
             ], 'sage-config');
 
             $this->publishes([
@@ -45,13 +56,13 @@ class SageServiceProvider extends ServiceProvider
             ], 'sage-migrations');
 
             $this->publishes([
-                __DIR__ . '/../resources/views' => resource_path('views/vendor/sage'),
+                __DIR__.'/../resources/views' => resource_path('views/vendor/sage'),
             ], 'sage-views');
         }
 
         // Register the Pulse card if the environment allows it
-        if (config('sage.pulse') && class_exists(\Laravel\Pulse\Pulse::class)) {
-            \Livewire\Livewire::component('sage-pulse-card', \Fr3on\Sage\Pulse\SagePulseCard::class);
+        if (config('sage.pulse') && class_exists(Pulse::class)) {
+            Livewire::component('sage-pulse-card', SagePulseCard::class);
         }
     }
 }

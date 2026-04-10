@@ -4,8 +4,6 @@ namespace Fr3on\Sage\Tests;
 
 use Fr3on\Sage\SageServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 
 class TestCase extends Orchestra
 {

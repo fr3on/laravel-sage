@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Config;
 
 it('records hits and misses when enabled', function () {
     Config::set('sage.pulse', true);
-    
+
     Cache::shouldReceive('increment')->with('sage:stats:hits')->once();
     Cache::shouldReceive('increment')->with('sage:stats:misses')->once();
 
@@ -16,7 +16,7 @@ it('records hits and misses when enabled', function () {
 
 it('does not record when disabled', function () {
     Config::set('sage.pulse', false);
-    
+
     Cache::shouldReceive('increment')->never();
 
     SageStats::recordHit();

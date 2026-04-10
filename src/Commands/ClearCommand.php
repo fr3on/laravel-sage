@@ -9,11 +9,12 @@ use Illuminate\Support\Facades\Redis;
 class ClearCommand extends Command
 {
     protected $signature = 'sage:clear';
+
     protected $description = 'Clear all entries from the Sage semantic cache';
 
     public function handle()
     {
-        if (!$this->confirm('Are you sure you want to flush the entire semantic cache?')) {
+        if (! $this->confirm('Are you sure you want to flush the entire semantic cache?')) {
             return;
         }
 
@@ -22,12 +23,12 @@ class ClearCommand extends Command
 
         // Clear Redis if applicable
         if (config('sage.driver') === 'redis') {
-             $keys = Redis::keys('sage:*');
-             if ($keys) {
-                 Redis::del($keys);
-             }
+            $keys = Redis::keys('sage:*');
+            if ($keys) {
+                Redis::del($keys);
+            }
         }
 
-        $this->info("Sage cache cleared successfully.");
+        $this->info('Sage cache cleared successfully.');
     }
 }

@@ -5,20 +5,29 @@ use Fr3on\Sage\Embedder\AiSdkEmbedder;
 use Fr3on\Sage\Middleware\SemanticCache;
 use Fr3on\Sage\SageStats;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Cache;
 
 beforeEach(function () {
     // Reset stats explicitly because Cache::flush() works on the active store,
     // but stats uses Cache facade which might persist lightly in array driver between tests.
-    \Illuminate\Support\Facades\Cache::flush();
+    Cache::flush();
 });
 
 test('middleware skips cache on high turn counts', function () {
-    $middleware = new SemanticCache();
-    
+    $middleware = new SemanticCache;
+
     // Mock AgentRequest hitting turn 5 (skip_after_turns is 4 default)
-    $request = new class {
-        public function turnCount() { return 5; }
-        public function prompt() { return 'Hello'; }
+    $request = new class
+    {
+        public function turnCount()
+        {
+            return 5;
+        }
+
+        public function prompt()
+        {
+            return 'Hello';
+        }
     };
 
     $response = clone $request;
@@ -33,11 +42,19 @@ test('middleware skips cache on high turn counts', function () {
 });
 
 test('middleware returns cached response on driver hit', function () {
-    $middleware = new SemanticCache();
+    $middleware = new SemanticCache;
 
-    $request = new class {
-        public function turnCount() { return 1; }
-        public function prompt() { return 'How do I reset my password?'; }
+    $request = new class
+    {
+        public function turnCount()
+        {
+            return 1;
+        }
+
+        public function prompt()
+        {
+            return 'How do I reset my password?';
+        }
     };
 
     $mockDriver = Mockery::mock(CacheDriver::class);
@@ -59,11 +76,19 @@ test('middleware returns cached response on driver hit', function () {
 });
 
 test('middleware stores new response on cache miss', function () {
-    $middleware = new SemanticCache();
+    $middleware = new SemanticCache;
 
-    $request = new class {
-        public function turnCount() { return 1; }
-        public function prompt() { return 'I forgot my login'; }
+    $request = new class
+    {
+        public function turnCount()
+        {
+            return 1;
+        }
+
+        public function prompt()
+        {
+            return 'I forgot my login';
+        }
     };
 
     $mockDriver = Mockery::mock(CacheDriver::class);
